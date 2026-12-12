@@ -78,7 +78,7 @@ check "model Xiaomi Redmi AX3000" "grep -q 'model = \"Xiaomi Redmi AX3000\"' '$D
 check "compatible xiaomi,redmi-ax3000" "grep -Eq 'compatible = \"xiaomi,redmi-ax3000(\"|\\\\0)' '$D'"
 check "bootargs-append root=/dev/ubiblock0_1" "grep -q 'bootargs-append = \" root=/dev/ubiblock0_1' '$D'"
 check "smem partitions with 0:art node" "grep -q 'label = \"0:art\"' '$D'"
-check "NAND ECC strength 8" "grep -q 'nand-ecc-strength = <0x08>' '$D'"
+check "NAND ECC strength 4" "grep -q 'nand-ecc-strength = <0x04>' '$D'"
 check "tz reserved 4 MiB" "grep -A1 'tz@4ac00000' '$D' | grep -q '0x4ac00000 0x00 0x400000'"
 check "wcss/q6 regions 0x4b000000-0x4e000000" "grep -q 'wcss@4b000000' '$D' && grep -q 'q6-region-ipq5018@4c400000' '$D' && grep -q 'q6-region-qcn6122-1@4d200000' '$D' && grep -q 'm3-dump-qcn6122-1@4df00000' '$D'"
 check "NSS heap 8 MiB (256 MiB board)" "grep -A1 'memory@40000000' '$D' | grep -q '0x40000000 0x00 0x800000'"

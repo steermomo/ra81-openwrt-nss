@@ -651,9 +651,9 @@ index 0000000000..1109e40d76
 +		compatible = "spi-nand";
 +		reg = <0>;
 +		nand-ecc-engine = <&qpic_nand>;
-+		/* Must match the factory/QSDK layout (BCH8, 512-byte steps) */
++		/* Must match the factory/QSDK layout (BCH4, 512-byte steps, 64-byte OOB) */
 +		nand-ecc-step-size = <512>;
-+		nand-ecc-strength = <8>;
++		nand-ecc-strength = <4>;
 +		nand-bus-width = <8>;
 +
 +		partitions {
