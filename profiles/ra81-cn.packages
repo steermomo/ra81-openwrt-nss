@@ -1,0 +1,9 @@
+# Pure minimal Chinese build for Redmi AX3000 (RA81) with NSS offload
+-ra81-ota
+-luci-app-ra81-ota
+-luci-mod-dashboard
+-luci-theme-footstrap
+luci-i18n-base-zh-cn
+luci-i18n-firewall-zh-cn
+ip-full
+iperf3

@@ -6,7 +6,7 @@ on:
       profiles:
         description: "Profiles to build (space-separated names from profiles/)"
         type: string
-        default: "default mesh"
+        default: "ra81-cn"
       upstream:
         description: "Upstream tree: the pinned release, or the newest upstream release"
         type: choice
@@ -16,11 +16,7 @@ on:
         description: "Publish as a release on this channel"
         type: choice
         options: [testing, stable, none]
-        default: testing
-  schedule:
-    # Daily: build and publish to "testing" when upstream has a new release, or
-    # this repository has commits since the newest release.
-    - cron: "17 5 * * *"
+        default: none
 
 permissions:
   contents: read
@@ -31,9 +27,9 @@ concurrency:
 
 env:
   # A scheduled run has no inputs: use the defaults
-  PROFILES: ${{ inputs.profiles || 'default mesh' }}
-  UPSTREAM: ${{ inputs.upstream || 'latest' }}
-  PUBLISH: ${{ inputs.publish || 'testing' }}
+  PROFILES: ${{ inputs.profiles || 'ra81-cn' }}
+  UPSTREAM: ${{ inputs.upstream || 'pinned' }}
+  PUBLISH: ${{ inputs.publish || 'none' }}
 
 jobs:
   plan:
