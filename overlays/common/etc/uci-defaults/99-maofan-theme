@@ -3,4 +3,30 @@
 uci set luci.themes.Maofan='/luci-static/maofan'
 uci set luci.main.mediaurlbase='/luci-static/maofan'
 uci commit luci
+
+HEADER_UT=/usr/share/ucode/luci/template/themes/maofan/header.ut
+if [ -f "$HEADER_UT" ]; then
+	sed -i \
+		-e "s~<a class=\"brand mf-brand-wordmark\" href=\"{{ dispatcher.build_url('admin/dashboard') }}\"~<a class=\"brand mf-brand-wordmark\" href=\"{{ dispatcher.lookup('admin/dashboard') ? dispatcher.build_url('admin/dashboard') : dispatcher.build_url('admin/status/overview') }}\"~" \
+		-e "s~data-home-url=\"{{ dispatcher.build_url('admin/dashboard') }}\" title=\"主题与仪表盘设置\" aria-label=\"主题与仪表盘设置\"~data-home-url=\"{{ dispatcher.lookup('admin/dashboard') ? dispatcher.build_url('admin/dashboard') : dispatcher.build_url('admin/system/system') }}\" title=\"{{ dispatcher.lookup('admin/dashboard') ? '主题与仪表盘设置' : '系统设置' }}\" aria-label=\"{{ dispatcher.lookup('admin/dashboard') ? '主题与仪表盘设置' : '系统设置' }}\"~" \
+		"$HEADER_UT"
+fi
+
+THEME_JS=/www/luci-static/maofan/theme.js
+if [ -f "$THEME_JS" ]; then
+	sed -i \
+		-e "s~var homeUrl = settingsTrigger.getAttribute('data-home-url') || '/cgi-bin/luci/admin/dashboard';~var homeUrl = settingsTrigger.getAttribute('data-home-url') || '/cgi-bin/luci/admin/status/overview';~" \
+		-e "s~window.location.href = homeUrl + '#settings';~window.location.href = /\\\\/dashboard$/.test(homeUrl) ? (homeUrl + '#settings') : homeUrl;~" \
+		-e "s~/\\\\/dashboard$/.test(targetPath)~/\\\\/(dashboard|status\\\\/overview)$/.test(targetPath)~" \
+		"$THEME_JS"
+fi
+
+if [ -f /usr/share/maofan/wallpapers.uc ]; then
+	mkdir -p /etc/crontabs
+	touch /etc/crontabs/root
+	if ! grep -qF '/usr/share/maofan/wallpapers.uc' /etc/crontabs/root; then
+		echo '15 6 * * * /usr/bin/ucode /usr/share/maofan/wallpapers.uc' >> /etc/crontabs/root
+	fi
+fi
+
 exit 0
