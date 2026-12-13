@@ -1,0 +1,6 @@
+#!/bin/sh
+[ -d /www/luci-static/maofan ] || exit 0
+uci set luci.themes.Maofan='/luci-static/maofan'
+uci set luci.main.mediaurlbase='/luci-static/maofan'
+uci commit luci
+exit 0

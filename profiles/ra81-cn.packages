@@ -7,3 +7,7 @@ luci-i18n-base-zh-cn
 luci-i18n-firewall-zh-cn
 ip-full
 iperf3
+luci-theme-maofan
+luci-app-maofan
+maofan-data
+maofan-stun
