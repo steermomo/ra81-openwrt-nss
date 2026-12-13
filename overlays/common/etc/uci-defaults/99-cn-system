@@ -1,0 +1,15 @@
+#!/bin/sh
+cur_tz=$(uci -q get system.@system[0].zonename)
+case "$cur_tz" in
+""|UTC)
+	uci set system.@system[0].zonename='Asia/Shanghai'
+	uci set system.@system[0].timezone='CST-8'
+	uci -q delete system.ntp.server
+	uci add_list system.ntp.server='ntp.aliyun.com'
+	uci add_list system.ntp.server='ntp.tencent.com'
+	uci add_list system.ntp.server='ntp.tuna.tsinghua.edu.cn'
+	uci add_list system.ntp.server='0.openwrt.pool.ntp.org'
+	uci commit system
+	;;
+esac
+exit 0

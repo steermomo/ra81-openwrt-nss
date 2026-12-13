@@ -1,5 +1,10 @@
 #!/bin/sh
-uci set network.lan.ipaddr='192.168.31.1/24'
-uci -q delete network.lan.netmask
-uci commit network
+cur=$(uci -q get network.lan.ipaddr)
+case "$cur" in
+""|192.168.1.1|192.168.1.1/*)
+	uci set network.lan.ipaddr='192.168.31.1/24'
+	uci -q delete network.lan.netmask
+	uci commit network
+	;;
+esac
 exit 0

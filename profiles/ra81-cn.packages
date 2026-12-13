@@ -8,3 +8,4 @@ luci-i18n-firewall-zh-cn
 ip-full
 iperf3
 luci-theme-maofan
+tcpdump-mini
